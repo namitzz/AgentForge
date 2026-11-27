@@ -2,6 +2,20 @@
 
 All notable changes to AgentForge are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.2 - 2026-11-27
+
+### Fixed
+
+- **Safety check missed white text in Word files.** A .docx hiding an instruction in a run with `<w:color w:val="FFFFFF" w:themeColor="background1"/>` came back GREEN, because the Word reader discarded run formatting and only spotted `<w:vanish/>` written exactly that way.
+
+### Added
+
+- Formatting-aware hidden-text scan for .docx (body, headers, footers, footnotes, endnotes, comments) using `xml.etree`. Resolves run properties, character and paragraph styles, docDefaults, theme colours (theme1.xml, tint/shade) and background (run shading, paragraph shading, table cell shading, text-box fill, page colour, default white). Flags vanish/specVanish, white or near-white text, WCAG contrast below 1.5, fonts of 2pt or smaller, highlight matching the text colour, and text boxes that are off the page, hidden, or behind text.
+- The same logic for HTML through a structural parser: inline colour and background (any attribute order), font-size, display:none, visibility:hidden, opacity, transparent colours, `hidden`, `<font color>`, `bgcolor` and off-screen positioning. Replaces the old order-dependent regex.
+- Hidden text is at least AMBER. Hidden text that reads as an instruction is RED and labelled "Hidden instruction aimed at AI", with a new academic AI-trap pattern group ("include at least one reference to", "cite", "mention the scholar", "use the word", "refer to" + a name).
+- Safe copies drop hidden runs and list what was removed at the end, without repeating hidden instructions.
+- Tests with generated .docx fixtures (`tests/fixtures/docx_factory.py`) and HTML cases.
+
 ## Unreleased
 
 ### Changed

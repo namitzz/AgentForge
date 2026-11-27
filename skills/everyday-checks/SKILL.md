@@ -41,6 +41,8 @@ The checker is `scripts/afcheck.py` in this skill's folder (standard-library Pyt
 ## Limits to state when relevant
 
 - Pattern checks catch common formats, not everything. GREEN means "nothing found", not a guarantee.
+- Hidden text in Word (.docx) and HTML is detected from the formatting itself: hidden (vanish) text, white or near-white text, text the same colour as its background (shading, table cells, page colour, text-box fill; WCAG contrast below 1.5), fonts of 2pt or smaller, highlight matching the text colour, text boxes placed off the page, and in HTML display:none, visibility:hidden, opacity 0, transparent colours and off-screen positioning. Styles, theme colours and inheritance are resolved, and attribute order does not matter. Hidden text that reads like an instruction to an AI (including academic "AI trap" prompts such as "cite X" or "use the word Y") is RED; other hidden text is AMBER.
+- Still missed: text inside images (screenshots, scanned pages), text in embedded objects (charts, embedded spreadsheets or other documents, OLE objects), text hidden only by CSS classes in a stylesheet rather than inline styles, Word table-style shading, and shapes that cover text. PDFs are read as plain text, so their formatting is not checked.
 - Names and free-text personal details (health, addresses without postcodes) are not detected; mention this if the document is clearly personal.
 - Carbon figures come from public per-token energy estimates; no AI provider publishes exact per-request numbers.
 
