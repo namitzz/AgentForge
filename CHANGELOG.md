@@ -2,6 +2,15 @@
 
 All notable changes to AgentForge are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## HiddenInk 0.3.0 - 2026-12-08
+
+### Added
+
+- Accidental hidden data in Office files: tracked changes (including deleted text), comments, file properties, hidden Excel sheets, rows and columns, PowerPoint speaker notes and hidden slides, embedded or linked files.
+- `/cv` command: hidden screening prompts and keyword stuffing, unneeded personal data and leftover edits in CVs, for recruiters and job seekers.
+- QR codes as a scam sign in `/scam`.
+- New positioning: everything hidden in a file, on purpose or by accident.
+
 ## HiddenInk 0.2.0 - 2026-12-08
 
 ### Added
