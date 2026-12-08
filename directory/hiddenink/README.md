@@ -8,10 +8,15 @@ Every check ends with **carbon used vs saved**: the estimated CO2 of the check i
 |---|---|
 | /preflight | One red, amber or green verdict for privacy, hidden tricks and carbon, plus a cleaned safe copy |
 | /privacy | Finds passwords, access keys, card and bank numbers, National Insurance and passport numbers, emails, phones and dates of birth, and redacts them |
-| /safety | Reveals instructions hidden for AI (invisible Unicode text, white or hidden web text, Word hidden text, encoded text), data-leak image links, disguised web addresses, look-alike letters and harmful commands |
+| /safety | Reveals instructions hidden for AI (invisible Unicode text; white, tiny, same-as-background or hidden text in Word files and web pages; academic AI traps; encoded text), data-leak image links, disguised web addresses, look-alike letters and harmful commands |
+| /scam | Checks an email or message for scam and phishing signs: fake senders, look-alike links, pressure, money or password requests, odd attachments |
 | /footprint | Carbon used vs saved for a document, a task or the current chat, in everyday terms, with a running total and tips that cut it |
 
 You can also just ask, for example "is this safe to paste into an AI chat?" with a file attached.
+
+## Screenshots
+
+Attach a screenshot or photo to /preflight, /privacy or /safety. HiddenInk lists personal details you might not notice (notifications, tabs, addresses, card numbers, other people's messages) and faint hidden text, and tells you what to crop before sharing.
 
 ## How it works
 
@@ -19,7 +24,7 @@ The plugin is a set of instructions (a skill) that Claude follows to inspect you
 
 ## Limits
 
-- Rule-based checks catch common formats, not everything. GREEN means nothing was found, not a guarantee. Names and free-text personal details are not reliably detected.
+- Rule-based checks catch common formats, not everything. GREEN means nothing was found, not a guarantee. Names and free-text personal details are not reliably detected. Hidden data stored inside image files (such as photo location) cannot be seen. The scam check cannot see email headers, so it can only judge what is in the message.
 - Carbon figures are estimates from published research (Epoch AI for energy per token, Ember for grid intensity). No AI provider publishes exact per-request energy figures.
 
 ## About

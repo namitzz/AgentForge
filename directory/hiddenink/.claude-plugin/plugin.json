@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "hiddenink",
   "displayName": "HiddenInk",
-  "version": "0.1.0",
-  "description": "Check anything before you share it with AI, and track the carbon of your AI use. Finds passwords, bank and ID numbers and personal details, reveals hidden instructions aimed at AI (invisible text, white text, data-leak links, look-alike web addresses), gives you a cleaned safe copy, and shows the estimated carbon used and saved on every check. No coding needed.",
+  "version": "0.2.0",
+  "description": "Check anything before you share it with AI, and track the carbon of your AI use. Finds passwords, bank and ID numbers and personal details in text, files and screenshots; reveals hidden instructions aimed at AI (invisible text, white-on-white Word and web text, academic AI traps, data-leak links, look-alike web addresses); spots scam and phishing emails; gives you a cleaned safe copy; and shows the estimated carbon used and saved on every check. No coding needed.",
   "author": {
     "name": "namitzz",
     "url": "https://github.com/namitzz/AgentForge"
@@ -19,7 +19,9 @@
     "ai-safety",
     "prompt-injection",
     "redaction",
-    "responsible-ai"
+    "responsible-ai",
+    "phishing",
+    "scam-detection"
   ],
   "privacyPolicyUrl": "https://github.com/namitzz/AgentForge/blob/main/directory/hiddenink/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/namitzz/AgentForge/blob/main/directory/hiddenink/TERMS.md",

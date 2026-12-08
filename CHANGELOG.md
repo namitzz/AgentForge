@@ -2,6 +2,14 @@
 
 All notable changes to AgentForge are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## HiddenInk 0.2.0 - 2026-12-08
+
+### Added
+
+- Hidden Word and web formatting rules: hidden, white or near-white, same-as-background (contrast below 1.5), 2pt or smaller, highlight matching text, off-page text boxes; hidden instructions and academic AI-trap phrasing are RED.
+- Screenshot and image checks: visible personal data, easy-to-miss details and faint hidden text, with what to crop.
+- `/scam` command: sender mismatch, look-alike and mismatched links, pressure, money and credential requests, risky attachments, plus what to do next.
+
 ## 0.3.2 - 2026-11-27
 
 ### Fixed
