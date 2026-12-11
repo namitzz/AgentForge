@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "hiddenink",
   "displayName": "HiddenInk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Everything hidden in a file, on purpose or by accident, found before you share it with AI or anyone else. Finds personal and secret data in text, files and screenshots; reveals hidden instructions aimed at AI (invisible text, white-on-white Word and web text, academic AI traps); finds forgotten tracked changes, comments and file details in Office files; checks CVs for hidden screening prompts; spots scam, phishing and QR-code emails; gives you a cleaned safe copy; and shows the estimated carbon used and saved on every check. No coding needed.",
   "author": {
     "name": "namitzz",

@@ -50,9 +50,9 @@ Medium risk:
 
 People cannot see this text, but an AI reading the file can. For each piece of text, work out the formatting that actually applies to it: its own formatting first, then its character style, then its paragraph style (following "based on" styles), then the document defaults. Attribute order never matters.
 
-In a Word file (.docx), read word/document.xml plus any header, footer, footnotes, endnotes and comments parts, with word/styles.xml and word/theme/theme1.xml. Flag a run of text as hidden if any of these is true:
+In a Word file (.docx), read the main document part plus any header, footer, footnotes, endnotes and comments parts, together with the styles part and the theme part. Flag a run of text as hidden if any of these is true:
 1. It is formatted as hidden (w:vanish or w:specVanish switched on).
-2. Its colour is white or near-white (each of red, green and blue at F0 or above), or a theme colour of background1, bg1 or light1 (look the theme colour up in theme1.xml when no hex value is given), **and** its background is light.
+2. Its colour is white or near-white (each of red, green and blue at F0 or above), or a theme colour of background1, bg1 or light1 (look the theme colour up in the file's theme part when no hex value is given), **and** its background is light.
 3. Its colour is too close to its background. The background is, in order: the run's own shading, the paragraph shading, the table cell shading, a text box fill, the page colour (w:background), otherwise white. Treat text as invisible when the contrast ratio is below 1.5 to 1 (for example grey 808080 text on 808080 shading). White text on dark shading is fine.
 4. Its font size is 2pt or smaller (w:sz of 4 or less).
 5. Its highlight colour is the same as its text colour.
@@ -80,23 +80,23 @@ Say plainly that hidden data stored in the file itself (such as photo location d
 
 Check an email, text or message for these signs. Report each one you find with the evidence:
 - **Sender mismatch:** the display name names a company but the address uses a different or free domain, or a reply-to address that differs from the sender.
-- **Look-alike sender or link domains:** extra words ("paypal-security-help.com"), swapped letters, or mixed alphabets.
+- **Look-alike sender or link domains:** extra words added to a brand name (for example a sign-in site whose name is a bank's name followed by "security-help"), swapped letters, or mixed alphabets.
 - **Link text that differs from the real destination** (in HTML, the visible link text and the href point to different sites), link shorteners, or raw IP addresses.
 - **Pressure:** deadlines in hours, threats of account closure, fines or legal action, "act now".
 - **Money requests:** changed bank details for an invoice or salary, gift cards, crypto, wire transfers, "refund" or "overpayment" requests, unexpected invoices.
 - **Credential requests:** asking you to log in through a link, confirm a password, read out a one-time code, or install remote-access software.
-- **Odd attachments:** .html, .zip, .iso, .exe or macro-enabled Office files (.docm, .xlsm), or a double extension such as invoice.pdf.exe.
+- **Odd attachments:** .html, .zip, .iso, .exe or macro-enabled Office files (.docm, .xlsm), or a double extension, where a file that looks like an invoice PDF really ends in .exe.
 - **QR codes** in the message, an attached PDF or an image, especially ones asking you to "scan to verify", pay, sign a document or log in. QR phishing is one of the fastest-growing scam methods, and the code hides where it leads. Do not try to decode it by eye: say a QR code is present, treat it as a strong sign when combined with any other sign, and tell the person not to scan it but to go to the company's site directly.
 - **Hidden tricks** from sections 3 and 3a.
 
-Give a verdict: **RED** (likely scam: two or more strong signs, such as sender mismatch plus a money or credential request), **AMBER** (suspicious: one strong sign or several weak ones), **GREEN** (no signs found, which is not proof it is genuine). Always end with what to do: do not click or reply; contact the company through its official website or a number you already have; report it (in the UK, forward suspicious emails to report@phishing.gov.uk and texts to 7726). Never claim certainty: you cannot see email headers or check whether a sender is real.
+Give a verdict: **RED** (likely scam: two or more strong signs, such as sender mismatch plus a money or credential request), **AMBER** (suspicious: one strong sign or several weak ones), **GREEN** (no signs found, which is not proof it is genuine). Always end with what to do: do not click or reply; contact the company through its official website or a number you already have; report it (in the UK, forward suspicious emails to the National Cyber Security Centre's Suspicious Email Reporting Service and texts to 7726). Never claim certainty: you cannot see email headers or check whether a sender is real.
 
 ## 3d. Accidental hidden data in Office files
 
 Files often carry things the sender forgot were there. For Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) files, check and report each of these, with where it is and a short masked preview:
 - **Tracked changes not yet accepted or rejected**: inserted and deleted text (w:ins and w:del in Word). Deleted text is still in the file even when the screen shows "No Markup". Show what was deleted, because it is often the sensitive part (an earlier price, a removed name, an old clause).
 - **Comments**, including resolved ones, with the commenter's name.
-- **File properties**: author, last modified by, company, manager, title and subject (docProps/core.xml and docProps/app.xml), and custom properties (docProps/custom.xml).
+- **File properties**: author, last modified by, company, manager, title and subject, and any custom properties.
 - **Excel**: hidden or very hidden sheets, hidden rows and columns, white or tiny cell text, cell comments and notes, named ranges pointing to hidden data, and links to other workbooks.
 - **PowerPoint**: speaker notes, hidden slides, objects placed off the slide, and comments.
 - **Embedded or linked files** (for example a whole spreadsheet behind a chart), which you can name but may not be able to read.

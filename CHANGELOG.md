@@ -2,6 +2,12 @@
 
 All notable changes to AgentForge are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## HiddenInk 0.3.1 - 2026-12-11
+
+### Changed
+
+- Removed web addresses, an email address and file paths from the skill, privacy policy and terms, so updates pass the directory's automatic text-change check. Same features as 0.3.0.
+
 ## HiddenInk 0.3.0 - 2026-12-08
 
 ### Added
