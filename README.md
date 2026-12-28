@@ -8,22 +8,26 @@
 
 > **Status: MVP / experimental / developer-controlled.** Designed for safe AI-assisted coding workflows on a single machine. Not production-ready. Not a hosted service. Not a replacement for human code review. See [Not yet implemented](#not-yet-implemented) below.
 
-## Quick demo
+## Quickstart
 
-The whole demo runs locally with **no AI calls, no network, no API keys**:
+**In the Claude app (no coding):** add the plugin, then type `/preflight`, `/privacy`, `/safety`, or `/footprint` in any chat with a file attached or text pasted. Details just below.
+
+**In Claude Code (for developers):**
+
+```
+/plugin marketplace add namitzz/AgentForge
+/plugin install agentforge@agentforge-marketplace
+```
+
+Then install the engine the dev commands drive, and try a run that makes **no AI calls**:
 
 ```bash
-git clone https://github.com/namitzz/AgentForge.git
-cd AgentForge
 pip install -e .
-
-cd demo-projects/tiny-python-app
-agentforge init
-agentforge solve "Add password reset validation to the login flow" --dry-run
+agentforge solve "fix the pagination off-by-one" --dry-run
 agentforge status
 ```
 
-The dry-run preview produces a full audit trail (risk report, policy report, security report, decision report, prompts, budget, merge-readiness score, ...) under `.agentforge/runs/<timestamp>/`. See [DEMO.md](DEMO.md) for the full flow and expected output.
+The dry-run preview writes a full audit trail (risk, policy, security, decision, prompts, budget, carbon) under `.agentforge/runs/<timestamp>/`.
 
 ## Use it in the Claude app (no coding needed)
 
@@ -65,7 +69,6 @@ Every item below is implemented in this repo and covered by tests:
 - ✅ **Merge-readiness score.** `agentforge readiness` rolls existing artifacts into one 0–100 verdict (READY / READY_WITH_CAUTION / NEEDS_WORK / DO_NOT_MERGE).
 - ✅ **Agent decision engine.** Reports `NO_AI / SINGLE_AGENT / IMPLEMENT_AND_REVIEW / FULL_PIPELINE` before any agent is called.
 - ✅ **No-Code-Leak Mode.** `--no-code-leak` (or `privacy.no_code_leak_mode: true`) prevents source / file bodies / diff bodies from ever reaching an agent.
-- ✅ **Demo project.** Self-contained `demo-projects/tiny-python-app/` exercises the whole pipeline.
 - ✅ **Doctor / onboarding.** `agentforge doctor` audits the environment + config. `agentforge init` writes starter files with friendly next-step guidance.
 - ✅ **Agent scorecards.** Local per-(agent, role) tally across runs (`.agentforge/scorecards.json`).
 - ✅ **Optional anonymous telemetry.** Off by default. Closed-set allowlist of scalars only — never code, paths, prompts, or secrets. See [PRIVACY.md](PRIVACY.md).
@@ -128,7 +131,6 @@ Detailed docs live in [`docs/`](docs/) so this README stays scannable:
 | No-Code-Leak Mode (content privacy) | [docs/privacy.md](docs/privacy.md) |
 | Run artifacts | [docs/run-artifacts.md](docs/run-artifacts.md) |
 | Failure handling + error categories | [docs/failure-handling.md](docs/failure-handling.md) |
-| Demo (full walkthrough) | [DEMO.md](DEMO.md) |
 | Usage reference | [USAGE.md](USAGE.md) |
 | Anonymous telemetry (off by default) | [PRIVACY.md](PRIVACY.md) |
 | Reporting a vulnerability | [SECURITY.md](SECURITY.md) |
@@ -295,10 +297,11 @@ agentforge/
   agents/                CLI adapters (Claude / Codex / local)
   tools/                 file scanner, git wrappers, diff, tests
   prompts/               planner / implementer / reviewer / redteam prompts
-tests/                   pytest suite (300+ tests)
+commands/                slash commands (consumer + developer)
+skills/                  skills; everyday-checks/scripts/afcheck.py is the offline checker behind /preflight, /privacy, /safety, /footprint
+directory/               plugin-directory submission metadata
+tests/                   pytest suite
 docs/                    deep-dive documentation
-examples/sample-run/     example artifact directory
-demo-projects/           a tiny safe project for live demos
 .github/workflows/ci.yml
 config.yaml
 ```

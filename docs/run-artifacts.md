@@ -65,4 +65,4 @@ Run artifacts saved to:
 
 ## See it without running it
 
-A complete worked example is in [`examples/sample-run/`](../examples/sample-run/) — all artifacts for a realistic HIGH-risk task ("Add password reset validation to the login flow"), so you can understand the audit trail without installing any agent CLI.
+Run any command with `--dry-run` in a scratch git repo to produce a full set of these artifacts without installing or calling any agent CLI — for example `agentforge solve "Add password reset validation to the login flow" --dry-run`, then look under `.agentforge/runs/<timestamp>/`.

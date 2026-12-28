@@ -19,3 +19,6 @@ build/
 .mypy_cache/
 .idea/
 .vscode/
+
+# Local plugin build artifact (keep out of the repo)
+agentforge-plugin-*.zip

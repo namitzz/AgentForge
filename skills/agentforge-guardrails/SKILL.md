@@ -38,4 +38,4 @@ Prefer the slash commands this plugin ships (`/agentforge:solve`, `/agentforge:p
 - The risk and security checks are **heuristic and best-effort**, not a guarantee. Present them as a safety layer on top of human review, not a replacement for it.
 - Every decision is written to disk as JSON. When you summarize a run, cite the actual artifact values rather than guessing.
 
-See the repo `README.md`, `DEMO.md`, and `docs/` for full details.
+See the repo `README.md` and `docs/` for full details.

@@ -5,7 +5,7 @@ Run through this before tagging a new version. AgentForge is **local-first / MVP
 ## Pre-release
 
 - [ ] All tests pass locally: `python -m pytest tests/`
-- [ ] Demo dry-run works end-to-end: `python scripts/demo_dry_run.py`
+- [ ] A dry-run works end-to-end in a scratch git repo: `agentforge solve "test" --dry-run`
 - [ ] CI green on `main`
 - [ ] No `your-org` placeholder links left in `README.md` or `pyproject.toml`
 - [ ] Secret scan on the working tree:
